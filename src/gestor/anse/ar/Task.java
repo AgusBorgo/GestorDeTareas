@@ -14,4 +14,22 @@ public class Task {
 		this.status = TaskStatus.INCOMPLETA;
 	}
 
+	public void changeStatus(TaskStatus status) {
+		this.status = status;
+		System.out.println(" The status changes to: " + status.name());
+	}
+
+	public boolean sameName(String title2) {
+		return this.title.equalsIgnoreCase(title2);
+	}
+
+	@Override
+	public String toString() {
+	    return "Task: " + title + 
+	           " | Description: " + description + 
+	           " | Status: " + status + 
+	           " | Due: " + date;
+	}
+	
+	
 }
