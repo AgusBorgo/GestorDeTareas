@@ -1,6 +1,10 @@
 package gestor.anse.ar;
 
 import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class TaskService {
 	
@@ -63,5 +67,44 @@ public class TaskService {
 	    }
 	}
 	
+	public void saveTasksToFile(String filename) {
+	    try (FileWriter writer = new FileWriter(filename)) {
+	        for (Task t : tasks) {
+	        	writer.write(t.toFileString() + "\n");
+	        }
+	        System.out.println("✅ Tasks saved to " + filename);
+	    } catch (IOException e) {
+	        System.out.println("Error saving tasks: " + e.getMessage());
+	    }
+	}
+
+	public void loadTasksFromFile(String filename) {
+	    tasks.clear(); // limpiar lista antes de cargar
+	    try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+	        String line;
+	        while ((line = reader.readLine()) != null) {
+	            String[] parts = line.split(";");
+	            if (parts.length == 4) {
+	                String title = parts[0];
+	                String description = parts[1];
+	                TaskStatus status = TaskStatus.valueOf(parts[2]);
+	                
+	                // Parsear fecha (dd/mm/yyyy)
+	                String[] dateParts = parts[3].split("/");
+	                int day = Integer.parseInt(dateParts[0]);
+	                int month = Integer.parseInt(dateParts[1]);
+	                int year = Integer.parseInt(dateParts[2]);
+	                Date date = new Date(day, month, year);
+
+	                Task task = new Task(title, description, date);
+	                task.changeStatus(status); // restaurar estado
+	                tasks.add(task);
+	            }
+	        }
+	        System.out.println("✅ Tasks loaded from " + filename);
+	    } catch (IOException e) {
+	        System.out.println("Error loading tasks: " + e.getMessage());
+	    }
+	}
 	
 }

@@ -30,6 +30,10 @@ public class Task {
 	           " | Status: " + status + 
 	           " | Due: " + date;
 	}
+
+	public String toFileString() {
+		return title + ";" + description + ";" + status + ";" + date;
+	}
 	
 	
 }

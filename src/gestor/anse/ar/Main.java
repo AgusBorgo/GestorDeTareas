@@ -36,5 +36,19 @@ public class Main {
         // Intentar eliminar una tarea inexistente
         System.out.println("\n--- Trying to remove non-existing task ---");
         service.removeTask("NonExistingTask");
+        
+        
+        
+        System.out.println("\n--- Saving task ---");
+     // Guardar en archivo
+        service.saveTasksToFile("tasks.txt");
+
+        // Limpiar lista y cargar desde archivo
+        service.loadTasksFromFile("tasks.txt");
+
+     // Mostrar tareas cargadas
+        System.out.println("\n--- Tasks after loading ---");
+        service.listTasks();
+
     }
 }
