@@ -1,10 +1,12 @@
 package gestor.anse.ar;
 
 import java.util.ArrayList;
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.ObjectOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 
 public class TaskService {
 	
@@ -68,43 +70,38 @@ public class TaskService {
 	}
 	
 	public void saveTasksToFile(String filename) {
+	    try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
+	        oos.writeObject(tasks); // guarda la lista completa
+	        System.out.println("✅ Tasks saved to " + filename + " (serialized)");
+	    } catch (IOException e) {
+	        System.out.println("Error saving tasks: " + e.getMessage());
+	    }
+	}
+	
+	@SuppressWarnings("unchecked")
+	public void loadTasksFromFile(String filename) {
+	    try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filename))) {
+	        tasks = (ArrayList<Task>) ois.readObject(); // reconstruye la lista completa
+	        System.out.println("✅ Tasks loaded from " + filename + " (serialized)");
+	    } catch (IOException | ClassNotFoundException e) {
+	        System.out.println("Error loading tasks: " + e.getMessage());
+	    }
+	}
+
+	public void saveTasksCSV(String filename) {
 	    try (FileWriter writer = new FileWriter(filename)) {
+	        // Cabecera
+	        writer.write("Title,Description,Status,Date\n");
+
+	        // Cada tarea en una fila
 	        for (Task t : tasks) {
-	        	writer.write(t.toFileString() + "\n");
+	            writer.write(t.toFileString().replace(";", ",") + "\n");
 	        }
-	        System.out.println("✅ Tasks saved to " + filename);
+	        System.out.println("✅ Tasks saved to " + filename + " (CSV)");
 	    } catch (IOException e) {
 	        System.out.println("Error saving tasks: " + e.getMessage());
 	    }
 	}
 
-	public void loadTasksFromFile(String filename) {
-	    tasks.clear(); // limpiar lista antes de cargar
-	    try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
-	        String line;
-	        while ((line = reader.readLine()) != null) {
-	            String[] parts = line.split(";");
-	            if (parts.length == 4) {
-	                String title = parts[0];
-	                String description = parts[1];
-	                TaskStatus status = TaskStatus.valueOf(parts[2]);
-	                
-	                // Parsear fecha (dd/mm/yyyy)
-	                String[] dateParts = parts[3].split("/");
-	                int day = Integer.parseInt(dateParts[0]);
-	                int month = Integer.parseInt(dateParts[1]);
-	                int year = Integer.parseInt(dateParts[2]);
-	                Date date = new Date(day, month, year);
-
-	                Task task = new Task(title, description, date);
-	                task.changeStatus(status); // restaurar estado
-	                tasks.add(task);
-	            }
-	        }
-	        System.out.println("✅ Tasks loaded from " + filename);
-	    } catch (IOException e) {
-	        System.out.println("Error loading tasks: " + e.getMessage());
-	    }
-	}
 	
 }
