@@ -37,6 +37,11 @@ public class Task implements Serializable{
 	public String toFileString() {
 		return title + ";" + description + ";" + status + ";" + date;
 	}
+
+	public Date getDate() {
+		// TODO Auto-generated method stub
+		return this.date;
+	}
 	
 	
 }

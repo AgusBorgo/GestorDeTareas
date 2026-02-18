@@ -55,4 +55,13 @@ public class Date implements Serializable{
      if (year < 1) return false;
      return true;
  }
+ public int compareTo(Date other) {
+	    if (this.year != other.year) {
+	        return Integer.compare(this.year, other.year);
+	    }
+	    if (this.month != other.month) {
+	        return Integer.compare(this.month, other.month);
+	    }
+	    return Integer.compare(this.day, other.day);
+	}
 }

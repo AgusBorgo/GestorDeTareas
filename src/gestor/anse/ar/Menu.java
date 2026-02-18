@@ -31,6 +31,7 @@ public class Menu {
         System.out.println("4. Remove Task");
         System.out.println("5. Save Tasks");
         System.out.println("6. Load Tasks");
+        System.out.println("7. List Tasks date");
         System.out.println("0. Exit");
         System.out.print("Choose an option: ");
     }
@@ -42,6 +43,7 @@ public class Menu {
         else if (option == 4) removeTask();
         else if (option == 5) saveTasks();
         else if (option == 6) loadTasks();
+        else if (option == 7) service.listTasksDate();
         else if (option != 0) System.out.println("Invalid option.");
     }
 
@@ -103,7 +105,7 @@ public class Menu {
     private void changeStatus() {
         System.out.print("Enter task title to change status: ");
         String taskTitle = scanner.nextLine();
-        System.out.print("Enter new status (INCOMPLETA, EN_PROGRESO, COMPLETA): ");
+        System.out.print("Enter new status (INCOMPLETA, PENDIENTE, COMPLETA): ");
         String statusStr = scanner.nextLine();
         try {
             TaskStatus status = TaskStatus.valueOf(statusStr.toUpperCase());
