@@ -21,7 +21,6 @@ public class Task implements Serializable{
 
 	public void changeStatus(TaskStatus status) {
 		this.status = status;
-		System.out.println(" The status changes to: " + status.name());
 	}
 
 	public boolean sameName(String title2) {
@@ -43,6 +42,17 @@ public class Task implements Serializable{
 	public Date getDate() {
 		// TODO Auto-generated method stub
 		return this.date;
+	}
+
+	public String getDescription() {
+		// TODO Auto-generated method stub
+		return this.description;
+	}
+
+	public String getTitle() {
+		// TODO Auto-generated method stub
+		return this.title
+				;
 	}
 	
 	

@@ -3,10 +3,13 @@ package ar.demo.service;
 import java.io.*;
 import java.util.ArrayList;
 
+import org.springframework.stereotype.Service;
+
 import ar.demo.model.Task;
 import ar.demo.model.TaskStatus;
 import ar.demo.util.Date;
 
+@Service
 public class TaskService {
     private ArrayList<Task> tasks;
     private ListaOrdenadaPorFecha<Task> listaPorFecha;
@@ -23,13 +26,11 @@ public class TaskService {
         Task t = new Task(title, description, date);
         tasks.add(t);
         listaPorFecha.add(t);
-        System.out.println("✅ Task added: " + title);
     }
 
     // Listar tareas
     public void listTasks() {
         if (tasks.isEmpty()) {
-            System.out.println("No tasks available.");
         } else {
             for (Task t : tasks) {
                 System.out.println(t);
@@ -39,10 +40,9 @@ public class TaskService {
 
     public void saveTasksSerialized(String filename) {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filename))) {
-            oos.writeObject(tasks); // solo guardamos la lista principal
-            System.out.println("✅ Tasks saved to " + filename + " (serialized)");
+            oos.writeObject(tasks); 
         } catch (IOException e) {
-            System.out.println("Error saving tasks: " + e.getMessage());
+            
         }
     }
 
@@ -52,43 +52,39 @@ public class TaskService {
             tasks = (ArrayList<Task>) ois.readObject();
             listaPorFecha = new ListaOrdenadaPorFecha<>();
             for (Task t : tasks) {
-                listaPorFecha.add(t); // reconstruimos la lista ordenada
+                listaPorFecha.add(t); 
             }
-            System.out.println("✅ Tasks loaded from " + filename + " (serialized)");
+           
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Error loading tasks: " + e.getMessage());
+            
         }
     }
 
     // Cambiar estado
     public void changeTaskStatus(String title, TaskStatus status) {
-        for (Task t : tasks) {
+        int i = 0;
+        boolean found = false;
+
+        while (i < tasks.size() && !found) {
+            Task t = tasks.get(i);
+            
             if (t.sameName(title)) {
                 t.changeStatus(status);
-                return;
+                found = true;
             }
+            
+            i++;
         }
-        System.out.println("Task not found: " + title);
     }
+
 
     // Eliminar tarea
     public void removeTask(String title) {
-    	int i = 0;
-    	boolean removed = false;
-    	if(searchTask(title) != null && i < tasks.size()) {
-    		this.tasks.remove(i);
-    		this.listaPorFecha.remove(searchTask(title));
-    		removed = true;
-    	} else {
-    		i++;
+    	Task task = searchTask(title);
+    	if (task != null) {
+    	    tasks.remove(task);
+    	    listaPorFecha.remove(task);
     	}
-        
-        if(removed) {
-
-            System.out.println("Task removed: " + title);
-        } else { 
-        	System.out.println("Task not find: " + title);
-        }
     }
     
     private Task searchTask(String title) {
@@ -116,21 +112,24 @@ public class TaskService {
             // Cada tarea en una fila
             for (Task t : tasks) {
                 writer.write(t.toFileString().replace(";", ",") + "\n");
-            }
-            System.out.println("✅ Tasks saved to " + filename + " (CSV)");
-        } catch (IOException e) {
+            }} catch (IOException e) {
             System.out.println("Error saving tasks: " + e.getMessage());
         }
     }
 
+ // Devuelve la lista completa de tareas por fecha
 	public void listTasksDate() {
 		if (listaPorFecha.isEmpty()) {
-            System.out.println("No tasks available.");
         } else {
             for (Task t : listaPorFecha) {
-                System.out.println(t);
+            	t.toString();System.out.println(t);
             }
         }
+	}
+	
+	// Devuelve la lista completa de tareas
+	public ArrayList<Task> getTasks() {
+	    return tasks;
 	}
 
 }
