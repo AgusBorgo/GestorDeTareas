@@ -39,6 +39,10 @@ public class Task implements Serializable{
 		return title + ";" + description + ";" + status + ";" + date;
 	}
 
+	public TaskStatus getStatus() {
+		return this.status;
+	}
+
 	public Date getDate() {
 		// TODO Auto-generated method stub
 		return this.date;
